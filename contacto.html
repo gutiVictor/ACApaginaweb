@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto - Conectando Estilo 2025</title>
+  <style>
+    /* Paleta de colores: verde esmeralda (#2E8B57) y dorado (#D4AF37) */
+    :root {
+      --verde-esmeralda: #2E8B57;
+      --dorado: #D4AF37;
+      --blanco: #ffffff;
+      --gris-claro: #f8f9fa;
+      --gris-oscuro: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--gris-claro);
+      color: var(--gris-oscuro);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--verde-esmeralda), #1e5e3b);
+      color: var(--blanco);
+      padding: 2rem 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23D4AF37" opacity="0.2"/></svg>');
+      background-size: cover;
+      z-index: 0;
+    }
+
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      max-width: 150px;
+      height: auto;
+      border-radius: 50%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      background-color: var(--blanco);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      padding: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav li {
+      margin: 0 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--verde-esmeralda);
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--dorado);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .contact-section {
+      background: var(--blanco);
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .contact-section h2 {
+      color: var(--verde-esmeralda);
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .team-member {
+      background: linear-gradient(135deg, var(--gris-claro), var(--blanco));
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      border-left: 4px solid var(--verde-esmeralda);
+    }
+
+    .team-member:hover {
+      transform: translateY(-5px);
+    }
+
+    .team-member h3 {
+      color: var(--verde-esmeralda);
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+
+    .team-member p {
+      color: var(--gris-oscuro);
+      font-weight: 500;
+    }
+
+    .course-info {
+      background: linear-gradient(135deg, var(--verde-esmeralda), #1e5e3b);
+      color: var(--blanco);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .course-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .course-info p {
+      font-size: 1.1rem;
+      margin: 0.5rem 0;
+    }
+
+    .institution-info {
+      background: linear-gradient(135deg, var(--dorado), #b8941f);
+      color: var(--blanco);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .institution-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .institution-info p {
+      font-size: 1.1rem;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background-color: var(--verde-esmeralda);
+      color: var(--blanco);
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      margin-top: 2rem;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+      background-color: #1e5e3b;
+    }
+
+    footer {
+      background: var(--gris-oscuro);
+      color: var(--blanco);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    /* Botón flotante de WhatsApp */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .whatsapp-btn:hover {
+      background-color: #128C7E;
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+    }
+
+    .whatsapp-btn svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+      nav li {
+        margin: 0.5rem 0;
+      }
+      .logo {
+        max-width: 120px;
+      }
+      .contact-section {
+        padding: 2rem 1.5rem;
+      }
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+      .whatsapp-btn {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+      }
+      .whatsapp-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Logo Conectando Estilo" class="logo">
+    </div>
+    <h1>Conectando Estilo 2025</h1>
+    <p>Información de Contacto</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="index.html#evento">Evento</a></li>
+      <li><a href="index.html#publico">Público Objetivo</a></li>
+      <li><a href="index.html#precios">Precios</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="contact-section">
+      <h2>Nuestro Equipo</h2>
+      <div class="team-grid">
+        <div class="team-member">
+          <h3>Ivonne Niño Valderrama</h3>
+          <p>Integrante del Equipo</p>
+        </div>
+        <div class="team-member">
+          <h3>Dairo Sarmiento</h3>
+          <p>Integrante del Equipo</p>
+        </div>
+        <div class="team-member">
+          <h3>Víctor Gutiérrez</h3>
+          <p>Integrante del Equipo</p>
+        </div>
+        <div class="team-member">
+          <h3>Jesika Quiroga</h3>
+          <p>Integrante del Equipo</p>
+        </div>
+      </div>
+
+      <div class="course-info">
+        <h3>Información del Curso</h3>
+        <p><strong>Ficha del curso:</strong> 55570</p>
+        <p><strong>Docente:</strong> Rocío Calentura Pinilla</p>
+      </div>
+
+      <div class="institution-info">
+        <h3>Institución</h3>
+        <p>Corporación Unificada de Educación Superior CUN</p>
+      </div>
+
+      <div style="text-align: center;">
+        <a href="index.html" class="back-btn">Volver al Inicio</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Organizado por ModaViva S.A.S. &copy; 2025</p>
+    <p>Corporación Unificada de Educación Superior CUN</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/573218907254" target="_blank" class="whatsapp-btn" title="Contactar por WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+    </svg>
+  </a>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Conectando Estilo 2025</title>
+  <style>
+    /* Paleta de colores: verde esmeralda (#2E8B57) y dorado (#D4AF37) */
+    :root {
+      --verde-esmeralda: #2E8B57;
+      --dorado: #D4AF37;
+      --blanco: #ffffff;
+      --gris-claro: #f8f9fa;
+      --gris-oscuro: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--gris-claro);
+      color: var(--gris-oscuro);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--verde-esmeralda), #1e5e3b);
+      color: var(--blanco);
+      padding: 2rem 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23D4AF37" opacity="0.2"/></svg>');
+      background-size: cover;
+      z-index: 0;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      max-width: 200px;
+      height: auto;
+      border-radius: 50%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    nav {
+      background-color: var(--blanco);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      padding: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav li {
+      margin: 0 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--verde-esmeralda);
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--dorado);
+    }
+
+    section {
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232E8B57" opacity="0.03"/></svg>');
+      background-size: 30px 30px;
+    }
+
+    .hero h2 {
+      font-size: 2.2rem;
+      color: var(--verde-esmeralda);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--dorado);
+      color: var(--blanco);
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .feature-card {
+      background: var(--blanco);
+      border-radius: 12px;
+      padding: 1.5rem;
+      width: 280px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature-card h3 {
+      color: var(--verde-esmeralda);
+      margin-bottom: 1rem;
+    }
+
+    .prices {
+      background-color: var(--blanco);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      max-width: 900px;
+      margin: 3rem auto;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    .prices h2 {
+      color: var(--verde-esmeralda);
+      margin-bottom: 1.5rem;
+    }
+
+    .price-item {
+      margin: 1.5rem 0;
+      font-size: 1.2rem;
+    }
+
+    .price-item span {
+      font-weight: bold;
+      color: var(--dorado);
+    }
+
+    footer {
+      background: var(--gris-oscuro);
+      color: var(--blanco);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .whatsapp-btn:hover {
+      background-color: #128C7E;
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+    }
+
+    .whatsapp-btn svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+      nav li {
+        margin: 0.5rem 0;
+      }
+      .logo {
+        max-width: 150px;
+      }
+      .whatsapp-btn {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+      }
+      .whatsapp-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Logo Conectando Estilo" class="logo">
+    </div>
+    <h1>Conectando Estilo 2025</h1>
+    <p>Moda con Propósito</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#evento">Evento</a></li>
+      <li><a href="#publico">Público Objetivo</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <section id="inicio" class="hero">
+    <h2>Únete al futuro de la moda sostenible</h2>
+    <p>Conectando Estilo 2025 es un evento de networking diseñado para conectar diseñadores, proveedores, inversionistas y amantes de la moda ética en un espacio inspirador y profesional.</p>
+    <a href="#precios" class="btn">Reservar Entrada</a>
+  </section>
+
+  <section id="evento">
+    <div class="features">
+      <div class="feature-card">
+        <h3>EcoFashion Lab</h3>
+        <p>Zona interactiva para experimentar con materiales sostenibles.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Rueda de Negocios</h3>
+        <p>Encuentros estratégicos entre actores del sector moda sostenible.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Pasarela EcoTrend</h3>
+        <p>Lanzamiento exclusivo de la nueva colección de ModaViva S.A.S.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios" class="prices">
+    <h2>Planes de Participación</h2>
+    <div class="price-item">Entrada General: <span>$80.000</span> (acceso completo, refrigerio y certificado)</div>
+    <div class="price-item">Entrada VIP: <span>$150.000</span> (kit de bienvenida, zona exclusiva y obsequio ecológico)</div>
+    <div class="price-item">Stand Expositor: <span>$500.000</span> (promoción digital y mención en redes)</div>
+    <a href="contacto.html" class="btn" style="margin-top: 1.5rem;">Contactar Organización</a>
+  </section>
+
+  <footer id="contacto">
+    <p>Organizado por ModaViva S.A.S. &copy; 2025</p>
+    <p>Corporación Unificada de Educación Superior CUN</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/573218907254" target="_blank" class="whatsapp-btn" title="Contactar por WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+    </svg>
+  </a>
+
+  <script>
+    // Smooth scroll para enlaces internos
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        window.scrollTo({
+          top: targetElement.offsetTop - 70,
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
